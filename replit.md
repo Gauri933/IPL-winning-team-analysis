@@ -89,6 +89,11 @@ The Flask application runs on port 5000 and is accessible via the webview. The w
 Sample data for 2023-2025 seasons is generated using `create_sample_data.py`, which creates realistic match results with appropriate biases for championship-winning teams.
 
 ## Recent Changes
+- **2025-10-09**: Fixed top performers data accuracy
+  - Added team column to player statistics data
+  - Updated all data processing functions to filter by team correctly
+  - Top performers now show only players from the respective teams
+  - Fixed batting and bowling economy calculations to use team-specific data
 - **2025-10-09**: Updated visualizations based on user requirements
   - Changed winning percentage to line chart for better trend visualization
   - Updated toss impact to use pie charts with team/season selection
