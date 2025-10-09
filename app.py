@@ -87,20 +87,21 @@ def chart_winning_percentage():
         win_data = processor.calculate_winning_percentage(full_name, SEASONS)
         win_percentages = [win_data[season]['win_percentage'] for season in SEASONS]
         
-        fig.add_trace(go.Bar(
+        fig.add_trace(go.Scatter(
             name=short_name,
             x=SEASONS,
             y=win_percentages,
-            marker_color=TEAM_COLORS[full_name],
+            mode='lines+markers',
+            line=dict(color=TEAM_COLORS[full_name], width=3),
+            marker=dict(size=12),
             text=[f"{wp:.1f}%" for wp in win_percentages],
-            textposition='auto'
+            textposition='top center'
         ))
     
     fig.update_layout(
         title='Winning Percentage Comparison (2023-2025)',
         xaxis_title='Season',
         yaxis_title='Win Percentage (%)',
-        barmode='group',
         template='plotly_white',
         height=500,
         hovermode='x unified'
@@ -108,46 +109,35 @@ def chart_winning_percentage():
     
     return json.dumps(fig, cls=PlotlyJSONEncoder)
 
-@app.route('/api/chart/toss_impact/<team>')
-def chart_toss_impact(team):
+@app.route('/api/chart/toss_impact/<team>/<int:season>')
+def chart_toss_impact(team, season):
     full_name = TEAMS.get(team.upper())
     if not full_name:
         return jsonify({'error': 'Invalid team'}), 400
     
-    toss_data = processor.analyze_toss_impact(full_name, SEASONS)
+    toss_data = processor.analyze_toss_impact(full_name, [season])
+    season_data = toss_data[season]
     
-    seasons_list = []
-    with_toss = []
-    without_toss = []
+    labels = ['Won Toss & Won Match', 'Won Toss & Lost Match', 'Lost Toss & Won Match', 'Lost Toss & Lost Match']
     
-    for season in SEASONS:
-        seasons_list.append(str(season))
-        with_toss.append(toss_data[season]['win_rate_with_toss'])
-        without_toss.append(toss_data[season]['win_rate_without_toss'])
+    won_toss_won_match = season_data['toss_won_and_match_won']
+    won_toss_lost_match = season_data['toss_won'] - season_data['toss_won_and_match_won']
+    lost_toss_won_match = season_data['toss_lost_and_match_won']
+    lost_toss_lost_match = season_data['toss_lost'] - season_data['toss_lost_and_match_won']
     
-    fig = go.Figure()
-    fig.add_trace(go.Bar(
-        name='Won Toss',
-        x=seasons_list,
-        y=with_toss,
-        marker_color=TEAM_COLORS[full_name],
-        text=[f"{w:.1f}%" for w in with_toss],
-        textposition='auto'
-    ))
-    fig.add_trace(go.Bar(
-        name='Lost Toss',
-        x=seasons_list,
-        y=without_toss,
-        marker_color='#888888',
-        text=[f"{w:.1f}%" for w in without_toss],
-        textposition='auto'
-    ))
+    values = [won_toss_won_match, won_toss_lost_match, lost_toss_won_match, lost_toss_lost_match]
+    colors = [TEAM_COLORS[full_name], '#ffcccc', '#90EE90', '#cccccc']
+    
+    fig = go.Figure(data=[go.Pie(
+        labels=labels,
+        values=values,
+        marker=dict(colors=colors),
+        textinfo='label+percent',
+        hovertemplate='%{label}<br>Matches: %{value}<br>Percentage: %{percent}<extra></extra>'
+    )])
     
     fig.update_layout(
-        title=f'Toss Impact - {team.upper()} (2023-2025)',
-        xaxis_title='Season',
-        yaxis_title='Win Rate (%)',
-        barmode='group',
+        title=f'Toss Impact - {team.upper()} ({season})',
         template='plotly_white',
         height=400
     )
@@ -200,58 +190,62 @@ def chart_home_away(team):
     
     return json.dumps(fig, cls=PlotlyJSONEncoder)
 
-@app.route('/api/chart/batting_bowling')
-def chart_batting_bowling():
-    fig = go.Figure()
+@app.route('/api/chart/batting_economy')
+def chart_batting_economy():
+    teams_list = []
+    strike_rates_2023 = []
+    strike_rates_2024 = []
+    strike_rates_2025 = []
     
     for short_name, full_name in TEAMS.items():
+        teams_list.append(short_name)
         batting_data = processor.get_batting_economy(full_name, SEASONS)
-        strike_rates = [batting_data[season]['avg_strike_rate'] for season in SEASONS]
-        
-        fig.add_trace(go.Scatter(
-            name=f'{short_name} - Batting',
-            x=SEASONS,
-            y=strike_rates,
-            mode='lines+markers',
-            line=dict(color=TEAM_COLORS[full_name], width=2),
-            marker=dict(size=8)
-        ))
+        strike_rates_2023.append(batting_data[2023]['avg_strike_rate'])
+        strike_rates_2024.append(batting_data[2024]['avg_strike_rate'])
+        strike_rates_2025.append(batting_data[2025]['avg_strike_rate'])
+    
+    fig = go.Figure()
+    fig.add_trace(go.Bar(name='2023', x=teams_list, y=strike_rates_2023, marker_color='#FFD700'))
+    fig.add_trace(go.Bar(name='2024', x=teams_list, y=strike_rates_2024, marker_color='#87CEEB'))
+    fig.add_trace(go.Bar(name='2025', x=teams_list, y=strike_rates_2025, marker_color='#90EE90'))
     
     fig.update_layout(
-        title='Average Strike Rate Comparison (2023-2025)',
-        xaxis_title='Season',
+        title='Average Batting Strike Rate Comparison (2023-2025)',
+        xaxis_title='Team',
         yaxis_title='Strike Rate',
+        barmode='group',
         template='plotly_white',
-        height=500,
-        hovermode='x unified'
+        height=500
     )
     
     return json.dumps(fig, cls=PlotlyJSONEncoder)
 
 @app.route('/api/chart/bowling_economy')
 def chart_bowling_economy_data():
-    fig = go.Figure()
+    teams_list = []
+    economy_2023 = []
+    economy_2024 = []
+    economy_2025 = []
     
     for short_name, full_name in TEAMS.items():
+        teams_list.append(short_name)
         bowling_data = processor.get_bowling_economy(full_name, SEASONS)
-        economies = [bowling_data[season]['avg_economy'] for season in SEASONS]
-        
-        fig.add_trace(go.Scatter(
-            name=short_name,
-            x=SEASONS,
-            y=economies,
-            mode='lines+markers',
-            line=dict(color=TEAM_COLORS[full_name], width=2),
-            marker=dict(size=8)
-        ))
+        economy_2023.append(bowling_data[2023]['avg_economy'])
+        economy_2024.append(bowling_data[2024]['avg_economy'])
+        economy_2025.append(bowling_data[2025]['avg_economy'])
+    
+    fig = go.Figure()
+    fig.add_trace(go.Bar(name='2023', x=teams_list, y=economy_2023, marker_color='#FFD700'))
+    fig.add_trace(go.Bar(name='2024', x=teams_list, y=economy_2024, marker_color='#87CEEB'))
+    fig.add_trace(go.Bar(name='2025', x=teams_list, y=economy_2025, marker_color='#90EE90'))
     
     fig.update_layout(
         title='Average Bowling Economy Comparison (2023-2025)',
-        xaxis_title='Season',
+        xaxis_title='Team',
         yaxis_title='Economy Rate',
+        barmode='group',
         template='plotly_white',
-        height=500,
-        hovermode='x unified'
+        height=500
     )
     
     return json.dumps(fig, cls=PlotlyJSONEncoder)
