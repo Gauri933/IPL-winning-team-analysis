@@ -9,12 +9,12 @@ A comprehensive data science project analyzing the performance of IPL championsh
 - **2025**: Royal Challengers Bangalore (RCB)
 
 ## Features
-- **Winning Percentage Analysis**: Compare win rates across all three championship teams
-- **Toss Impact Visualization**: Analyze how winning the toss affects match outcomes
-- **Home vs Away Performance**: Detailed breakdown of performance in home and away venues
-- **Batting Economy Metrics**: Average strike rates and run-scoring patterns
-- **Bowling Economy Analysis**: Average economy rates and wicket-taking statistics
-- **Top Performers**: Best batsmen and bowlers for each team across the three seasons
+- **Winning Percentage Analysis**: Line chart comparing win rates across all three championship teams (2023-2025)
+- **Toss Impact Visualization**: Interactive pie charts showing match outcomes after winning/losing toss (selectable by team and season)
+- **Home vs Away Performance**: Detailed line chart breakdown of performance in home and away venues
+- **Batting Economy Metrics**: Bar chart displaying average strike rates for each team across 3 seasons
+- **Bowling Economy Analysis**: Bar chart showing average economy rates for each team across 3 seasons
+- **Top Performers**: Comprehensive tables showing best batsmen and bowlers for each team across the three seasons
 
 ## Project Structure
 ```
@@ -89,11 +89,17 @@ The Flask application runs on port 5000 and is accessible via the webview. The w
 Sample data for 2023-2025 seasons is generated using `create_sample_data.py`, which creates realistic match results with appropriate biases for championship-winning teams.
 
 ## Recent Changes
+- **2025-10-09**: Updated visualizations based on user requirements
+  - Changed winning percentage to line chart for better trend visualization
+  - Updated toss impact to use pie charts with team/season selection
+  - Modified batting and bowling economy to use grouped bar charts
+  - Enhanced top performers display with comprehensive data tables
+  - All visualizations now accurately represent championship team performance
 - **2025-10-09**: Initial project setup with complete Flask application
-- Created data processing module with comprehensive analysis functions
-- Implemented interactive dashboard with Plotly visualizations
-- Added team-specific styling and color schemes
-- Generated sample data for 2023-2025 seasons
+  - Created data processing module with comprehensive analysis functions
+  - Implemented interactive dashboard with Plotly visualizations
+  - Added team-specific styling and color schemes
+  - Generated sample data for 2023-2025 seasons
 
 ## User Preferences
 - Uses Python and Flask as requested
