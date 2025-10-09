@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL Winning Team Analysis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <span class="trophy-icon">🏆</span> IPL Winning Team Analysis (2023-2025)
+            </span>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="alert alert-info">
+                    <h5>Championship Winners</h5>
+                    <div class="row">
+                        {% for year, champion in champions.items() %}
+                        <div class="col-md-4">
+                            <strong>{{ year }}:</strong> 
+                            {% if 'Bangalore' in champion %}
+                                <span class="badge" style="background-color: #EC1C24;">{{ champion }}</span>
+                            {% elif 'Chennai' in champion %}
+                                <span class="badge" style="background-color: #FDB913; color: #000;">{{ champion }}</span>
+                            {% elif 'Kolkata' in champion %}
+                                <span class="badge" style="background-color: #3A225D;">{{ champion }}</span>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h4>Winning Percentage Comparison</h4>
+                    </div>
+                    <div class="card-body">
+                        <div id="winPercentageChart"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card team-card rcb-card">
+                    <div class="card-header">
+                        <h5>Royal Challengers Bangalore</h5>
+                        <small>2025 Champions 🏆</small>
+                    </div>
+                    <div class="card-body">
+                        <div id="rcbStats"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card team-card csk-card">
+                    <div class="card-header">
+                        <h5>Chennai Super Kings</h5>
+                        <small>2023 Champions 🏆</small>
+                    </div>
+                    <div class="card-body">
+                        <div id="cskStats"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card team-card kkr-card">
+                    <div class="card-header">
+                        <h5>Kolkata Knight Riders</h5>
+                        <small>2024 Champions 🏆</small>
+                    </div>
+                    <div class="card-body">
+                        <div id="kkrStats"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h5>Toss Impact Analysis</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="nav nav-tabs mb-3" id="tossTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="rcb-toss-tab" data-bs-toggle="tab" data-bs-target="#rcb-toss" type="button">RCB</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="csk-toss-tab" data-bs-toggle="tab" data-bs-target="#csk-toss" type="button">CSK</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="kkr-toss-tab" data-bs-toggle="tab" data-bs-target="#kkr-toss" type="button">KKR</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content" id="tossTabContent">
+                            <div class="tab-pane fade show active" id="rcb-toss"><div id="tossChartRCB"></div></div>
+                            <div class="tab-pane fade" id="csk-toss"><div id="tossChartCSK"></div></div>
+                            <div class="tab-pane fade" id="kkr-toss"><div id="tossChartKKR"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-warning text-dark">
+                        <h5>Home vs Away Performance</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="nav nav-tabs mb-3" id="homeAwayTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="rcb-home-tab" data-bs-toggle="tab" data-bs-target="#rcb-home" type="button">RCB</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="csk-home-tab" data-bs-toggle="tab" data-bs-target="#csk-home" type="button">CSK</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="kkr-home-tab" data-bs-toggle="tab" data-bs-target="#kkr-home" type="button">KKR</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content" id="homeAwayTabContent">
+                            <div class="tab-pane fade show active" id="rcb-home"><div id="homeAwayChartRCB"></div></div>
+                            <div class="tab-pane fade" id="csk-home"><div id="homeAwayChartCSK"></div></div>
+                            <div class="tab-pane fade" id="kkr-home"><div id="homeAwayChartKKR"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5>Average Strike Rate (Batting Economy)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="battingChart"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-danger text-white">
+                        <h5>Average Bowling Economy</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="bowlingChart"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-secondary text-white">
+                        <h5>Top Performers (2023-2025)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="topPerformers"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        async function loadCharts() {
+            // Load winning percentage chart
+            const winPercentResponse = await fetch('/api/chart/winning_percentage');
+            const winPercentData = await winPercentResponse.json();
+            Plotly.newPlot('winPercentageChart', winPercentData.data, winPercentData.layout);
+
+            // Load toss impact charts
+            ['RCB', 'CSK', 'KKR'].forEach(async (team) => {
+                const response = await fetch(`/api/chart/toss_impact/${team}`);
+                const data = await response.json();
+                Plotly.newPlot(`tossChart${team}`, data.data, data.layout);
+            });
+
+            // Load home/away charts
+            ['RCB', 'CSK', 'KKR'].forEach(async (team) => {
+                const response = await fetch(`/api/chart/home_away/${team}`);
+                const data = await response.json();
+                Plotly.newPlot(`homeAwayChart${team}`, data.data, data.layout);
+            });
+
+            // Load batting chart
+            const battingResponse = await fetch('/api/chart/batting_bowling');
+            const battingData = await battingResponse.json();
+            Plotly.newPlot('battingChart', battingData.data, battingData.layout);
+
+            // Load bowling chart
+            const bowlingResponse = await fetch('/api/chart/bowling_economy');
+            const bowlingData = await bowlingResponse.json();
+            Plotly.newPlot('bowlingChart', bowlingData.data, bowlingData.layout);
+
+            // Load team statistics
+            await loadTeamStats();
+            
+            // Load top performers
+            await loadTopPerformers();
+        }
+
+        async function loadTeamStats() {
+            const response = await fetch('/api/winning_percentage');
+            const data = await response.json();
+
+            ['RCB', 'CSK', 'KKR'].forEach(team => {
+                const statsDiv = document.getElementById(`${team.toLowerCase()}Stats`);
+                let html = '<table class="table table-sm">';
+                html += '<thead><tr><th>Season</th><th>Matches</th><th>Wins</th><th>Win %</th></tr></thead><tbody>';
+                
+                [2023, 2024, 2025].forEach(season => {
+                    const seasonData = data[team][season];
+                    html += `<tr>
+                        <td><strong>${season}</strong></td>
+                        <td>${seasonData.total_matches}</td>
+                        <td>${seasonData.wins}</td>
+                        <td><span class="badge bg-success">${seasonData.win_percentage}%</span></td>
+                    </tr>`;
+                });
+                
+                html += '</tbody></table>';
+                statsDiv.innerHTML = html;
+            });
+        }
+
+        async function loadTopPerformers() {
+            const response = await fetch('/api/top_performers');
+            const data = await response.json();
+
+            let html = '<div class="row">';
+            
+            ['RCB', 'CSK', 'KKR'].forEach(team => {
+                html += `<div class="col-md-4"><h6 class="text-center">${team}</h6>`;
+                
+                [2023, 2024, 2025].forEach(season => {
+                    const performers = data[team][season];
+                    html += `<div class="mb-3"><strong>${season} Season</strong>`;
+                    
+                    if (performers.top_batsmen && performers.top_batsmen.length > 0) {
+                        html += '<p class="mb-1 small"><strong>Top Batsman:</strong> ' + 
+                                performers.top_batsmen[0].player + 
+                                ' (' + performers.top_batsmen[0].batting_runs + ' runs)</p>';
+                    }
+                    
+                    if (performers.top_bowlers && performers.top_bowlers.length > 0) {
+                        html += '<p class="mb-1 small"><strong>Top Bowler:</strong> ' + 
+                                performers.top_bowlers[0].player + 
+                                ' (' + performers.top_bowlers[0].bowling_wickets + ' wickets)</p>';
+                    }
+                    
+                    html += '</div>';
+                });
+                
+                html += '</div>';
+            });
+            
+            html += '</div>';
+            document.getElementById('topPerformers').innerHTML = html;
+        }
+
+        loadCharts();
+    </script>
+</body>
+</html>

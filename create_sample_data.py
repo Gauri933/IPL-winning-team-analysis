@@ -195,4 +195,4 @@ def create_ipl_sample_data():
     print("2025 Champion: Royal Challengers Bangalore")
 
 if __name__ == '__main__':
-    create_sample_data()
+    create_ipl_sample_data()

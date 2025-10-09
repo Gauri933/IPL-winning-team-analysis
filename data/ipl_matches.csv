@@ -1,0 +1,181 @@
+match_id,season,date,team1,team2,toss_winner,toss_decision,winner,result,venue
+2000000,2023,2023-03-26,Royal Challengers Bangalore,Chennai Super Kings,Chennai Super Kings,field,Chennai Super Kings,normal,M.Chinnaswamy Stadium
+2000001,2023,2023-03-27,Royal Challengers Bangalore,Chennai Super Kings,Chennai Super Kings,bat,Royal Challengers Bangalore,normal,MA Chidambaram Stadium
+2000002,2023,2023-03-28,Royal Challengers Bangalore,Kolkata Knight Riders,Kolkata Knight Riders,field,Kolkata Knight Riders,normal,M.Chinnaswamy Stadium
+2000003,2023,2023-03-29,Royal Challengers Bangalore,Kolkata Knight Riders,Royal Challengers Bangalore,bat,Royal Challengers Bangalore,normal,Eden Gardens
+2000004,2023,2023-03-30,Royal Challengers Bangalore,Mumbai Indians,Mumbai Indians,field,Royal Challengers Bangalore,normal,M.Chinnaswamy Stadium
+2000005,2023,2023-03-31,Royal Challengers Bangalore,Mumbai Indians,Royal Challengers Bangalore,field,Mumbai Indians,normal,Wankhede Stadium
+2000006,2023,2023-04-01,Royal Challengers Bangalore,Delhi Capitals,Delhi Capitals,bat,Royal Challengers Bangalore,normal,M.Chinnaswamy Stadium
+2000007,2023,2023-04-02,Royal Challengers Bangalore,Delhi Capitals,Delhi Capitals,bat,Delhi Capitals,normal,Arun Jaitley Stadium
+2000008,2023,2023-04-03,Royal Challengers Bangalore,Rajasthan Royals,Royal Challengers Bangalore,bat,Rajasthan Royals,normal,M.Chinnaswamy Stadium
+2000009,2023,2023-04-04,Royal Challengers Bangalore,Rajasthan Royals,Rajasthan Royals,bat,Rajasthan Royals,normal,Sawai Mansingh Stadium
+2000010,2023,2023-04-05,Royal Challengers Bangalore,Sunrisers Hyderabad,Royal Challengers Bangalore,field,Sunrisers Hyderabad,normal,M.Chinnaswamy Stadium
+2000011,2023,2023-04-06,Royal Challengers Bangalore,Sunrisers Hyderabad,Royal Challengers Bangalore,field,Sunrisers Hyderabad,normal,Rajiv Gandhi International Stadium
+2000012,2023,2023-04-07,Royal Challengers Bangalore,Punjab Kings,Punjab Kings,bat,Royal Challengers Bangalore,normal,M.Chinnaswamy Stadium
+2000013,2023,2023-04-08,Royal Challengers Bangalore,Punjab Kings,Royal Challengers Bangalore,bat,Punjab Kings,normal,Punjab Cricket Association IS Bindra Stadium
+2000014,2023,2023-04-09,Chennai Super Kings,Kolkata Knight Riders,Kolkata Knight Riders,bat,Chennai Super Kings,normal,MA Chidambaram Stadium
+2000015,2023,2023-04-10,Chennai Super Kings,Kolkata Knight Riders,Chennai Super Kings,bat,Chennai Super Kings,normal,Eden Gardens
+2000016,2023,2023-04-11,Chennai Super Kings,Mumbai Indians,Chennai Super Kings,bat,Chennai Super Kings,normal,MA Chidambaram Stadium
+2000017,2023,2023-04-12,Chennai Super Kings,Mumbai Indians,Mumbai Indians,bat,Mumbai Indians,normal,Wankhede Stadium
+2000018,2023,2023-04-13,Chennai Super Kings,Delhi Capitals,Chennai Super Kings,field,Chennai Super Kings,normal,MA Chidambaram Stadium
+2000019,2023,2023-04-14,Chennai Super Kings,Delhi Capitals,Chennai Super Kings,bat,Delhi Capitals,normal,Arun Jaitley Stadium
+2000020,2023,2023-04-15,Chennai Super Kings,Rajasthan Royals,Rajasthan Royals,bat,Chennai Super Kings,normal,MA Chidambaram Stadium
+2000021,2023,2023-04-16,Chennai Super Kings,Rajasthan Royals,Chennai Super Kings,bat,Chennai Super Kings,normal,Sawai Mansingh Stadium
+2000022,2023,2023-04-17,Chennai Super Kings,Sunrisers Hyderabad,Chennai Super Kings,bat,Chennai Super Kings,normal,MA Chidambaram Stadium
+2000023,2023,2023-04-18,Chennai Super Kings,Sunrisers Hyderabad,Sunrisers Hyderabad,bat,Chennai Super Kings,normal,Rajiv Gandhi International Stadium
+2000024,2023,2023-04-19,Chennai Super Kings,Punjab Kings,Chennai Super Kings,field,Chennai Super Kings,normal,MA Chidambaram Stadium
+2000025,2023,2023-04-20,Chennai Super Kings,Punjab Kings,Punjab Kings,bat,Chennai Super Kings,normal,Punjab Cricket Association IS Bindra Stadium
+2000026,2023,2023-04-21,Kolkata Knight Riders,Mumbai Indians,Mumbai Indians,bat,Kolkata Knight Riders,normal,Eden Gardens
+2000027,2023,2023-04-22,Kolkata Knight Riders,Mumbai Indians,Mumbai Indians,bat,Mumbai Indians,normal,Wankhede Stadium
+2000028,2023,2023-04-23,Kolkata Knight Riders,Delhi Capitals,Kolkata Knight Riders,bat,Delhi Capitals,normal,Eden Gardens
+2000029,2023,2023-04-24,Kolkata Knight Riders,Delhi Capitals,Delhi Capitals,bat,Delhi Capitals,normal,Arun Jaitley Stadium
+2000030,2023,2023-04-25,Kolkata Knight Riders,Rajasthan Royals,Kolkata Knight Riders,field,Rajasthan Royals,normal,Eden Gardens
+2000031,2023,2023-04-26,Kolkata Knight Riders,Rajasthan Royals,Kolkata Knight Riders,bat,Rajasthan Royals,normal,Sawai Mansingh Stadium
+2000032,2023,2023-04-27,Kolkata Knight Riders,Sunrisers Hyderabad,Sunrisers Hyderabad,field,Sunrisers Hyderabad,normal,Eden Gardens
+2000033,2023,2023-04-28,Kolkata Knight Riders,Sunrisers Hyderabad,Sunrisers Hyderabad,bat,Kolkata Knight Riders,normal,Rajiv Gandhi International Stadium
+2000034,2023,2023-04-29,Kolkata Knight Riders,Punjab Kings,Kolkata Knight Riders,bat,Punjab Kings,normal,Eden Gardens
+2000035,2023,2023-04-30,Kolkata Knight Riders,Punjab Kings,Kolkata Knight Riders,field,Kolkata Knight Riders,normal,Punjab Cricket Association IS Bindra Stadium
+2000036,2023,2023-05-01,Mumbai Indians,Delhi Capitals,Delhi Capitals,field,Delhi Capitals,normal,Wankhede Stadium
+2000037,2023,2023-05-02,Mumbai Indians,Delhi Capitals,Delhi Capitals,field,Mumbai Indians,normal,Arun Jaitley Stadium
+2000038,2023,2023-05-03,Mumbai Indians,Rajasthan Royals,Rajasthan Royals,field,Mumbai Indians,normal,Wankhede Stadium
+2000039,2023,2023-05-04,Mumbai Indians,Rajasthan Royals,Rajasthan Royals,bat,Rajasthan Royals,normal,Sawai Mansingh Stadium
+2000040,2023,2023-05-05,Mumbai Indians,Sunrisers Hyderabad,Mumbai Indians,field,Mumbai Indians,normal,Wankhede Stadium
+2000041,2023,2023-05-06,Mumbai Indians,Sunrisers Hyderabad,Sunrisers Hyderabad,field,Mumbai Indians,normal,Rajiv Gandhi International Stadium
+2000042,2023,2023-05-07,Mumbai Indians,Punjab Kings,Punjab Kings,bat,Punjab Kings,normal,Wankhede Stadium
+2000043,2023,2023-05-08,Mumbai Indians,Punjab Kings,Mumbai Indians,field,Mumbai Indians,normal,Punjab Cricket Association IS Bindra Stadium
+2000044,2023,2023-05-09,Delhi Capitals,Rajasthan Royals,Delhi Capitals,bat,Rajasthan Royals,normal,Arun Jaitley Stadium
+2000045,2023,2023-05-10,Delhi Capitals,Rajasthan Royals,Rajasthan Royals,bat,Delhi Capitals,normal,Sawai Mansingh Stadium
+2000046,2023,2023-05-11,Delhi Capitals,Sunrisers Hyderabad,Sunrisers Hyderabad,bat,Sunrisers Hyderabad,normal,Arun Jaitley Stadium
+2000047,2023,2023-05-12,Delhi Capitals,Sunrisers Hyderabad,Delhi Capitals,bat,Sunrisers Hyderabad,normal,Rajiv Gandhi International Stadium
+2000048,2023,2023-05-13,Delhi Capitals,Punjab Kings,Delhi Capitals,field,Delhi Capitals,normal,Arun Jaitley Stadium
+2000049,2023,2023-05-14,Delhi Capitals,Punjab Kings,Punjab Kings,bat,Punjab Kings,normal,Punjab Cricket Association IS Bindra Stadium
+2000050,2023,2023-05-15,Rajasthan Royals,Sunrisers Hyderabad,Sunrisers Hyderabad,bat,Rajasthan Royals,normal,Sawai Mansingh Stadium
+2000051,2023,2023-05-16,Rajasthan Royals,Sunrisers Hyderabad,Rajasthan Royals,field,Rajasthan Royals,normal,Rajiv Gandhi International Stadium
+2000052,2023,2023-05-17,Rajasthan Royals,Punjab Kings,Punjab Kings,bat,Rajasthan Royals,normal,Sawai Mansingh Stadium
+2000053,2023,2023-05-18,Rajasthan Royals,Punjab Kings,Punjab Kings,bat,Punjab Kings,normal,Punjab Cricket Association IS Bindra Stadium
+2000054,2023,2023-05-19,Sunrisers Hyderabad,Punjab Kings,Sunrisers Hyderabad,bat,Punjab Kings,normal,Rajiv Gandhi International Stadium
+2000055,2023,2023-05-20,Sunrisers Hyderabad,Punjab Kings,Sunrisers Hyderabad,field,Punjab Kings,normal,Punjab Cricket Association IS Bindra Stadium
+2000056,2023,2023-05-21,Chennai Super Kings,Punjab Kings,Chennai Super Kings,field,Chennai Super Kings,normal,MA Chidambaram Stadium
+2000057,2023,2023-05-22,Rajasthan Royals,Rajasthan Royals,Rajasthan Royals,bat,Rajasthan Royals,normal,Sawai Mansingh Stadium
+2000058,2023,2023-05-23,Chennai Super Kings,Punjab Kings,Chennai Super Kings,field,Chennai Super Kings,normal,MA Chidambaram Stadium
+2000059,2023,2023-05-24,Chennai Super Kings,Mumbai Indians,Mumbai Indians,field,Chennai Super Kings,normal,MA Chidambaram Stadium
+2000060,2024,2024-03-26,Royal Challengers Bangalore,Chennai Super Kings,Royal Challengers Bangalore,bat,Chennai Super Kings,normal,M.Chinnaswamy Stadium
+2000061,2024,2024-03-27,Royal Challengers Bangalore,Chennai Super Kings,Chennai Super Kings,field,Royal Challengers Bangalore,normal,MA Chidambaram Stadium
+2000062,2024,2024-03-28,Royal Challengers Bangalore,Kolkata Knight Riders,Royal Challengers Bangalore,bat,Royal Challengers Bangalore,normal,M.Chinnaswamy Stadium
+2000063,2024,2024-03-29,Royal Challengers Bangalore,Kolkata Knight Riders,Royal Challengers Bangalore,bat,Kolkata Knight Riders,normal,Eden Gardens
+2000064,2024,2024-03-30,Royal Challengers Bangalore,Mumbai Indians,Mumbai Indians,field,Royal Challengers Bangalore,normal,M.Chinnaswamy Stadium
+2000065,2024,2024-03-31,Royal Challengers Bangalore,Mumbai Indians,Mumbai Indians,bat,Mumbai Indians,normal,Wankhede Stadium
+2000066,2024,2024-04-01,Royal Challengers Bangalore,Delhi Capitals,Delhi Capitals,bat,Delhi Capitals,normal,M.Chinnaswamy Stadium
+2000067,2024,2024-04-02,Royal Challengers Bangalore,Delhi Capitals,Delhi Capitals,bat,Royal Challengers Bangalore,normal,Arun Jaitley Stadium
+2000068,2024,2024-04-03,Royal Challengers Bangalore,Rajasthan Royals,Royal Challengers Bangalore,field,Rajasthan Royals,normal,M.Chinnaswamy Stadium
+2000069,2024,2024-04-04,Royal Challengers Bangalore,Rajasthan Royals,Rajasthan Royals,field,Royal Challengers Bangalore,normal,Sawai Mansingh Stadium
+2000070,2024,2024-04-05,Royal Challengers Bangalore,Sunrisers Hyderabad,Royal Challengers Bangalore,field,Royal Challengers Bangalore,normal,M.Chinnaswamy Stadium
+2000071,2024,2024-04-06,Royal Challengers Bangalore,Sunrisers Hyderabad,Sunrisers Hyderabad,bat,Sunrisers Hyderabad,normal,Rajiv Gandhi International Stadium
+2000072,2024,2024-04-07,Royal Challengers Bangalore,Punjab Kings,Royal Challengers Bangalore,field,Royal Challengers Bangalore,normal,M.Chinnaswamy Stadium
+2000073,2024,2024-04-08,Royal Challengers Bangalore,Punjab Kings,Royal Challengers Bangalore,bat,Royal Challengers Bangalore,normal,Punjab Cricket Association IS Bindra Stadium
+2000074,2024,2024-04-09,Chennai Super Kings,Kolkata Knight Riders,Kolkata Knight Riders,bat,Kolkata Knight Riders,normal,MA Chidambaram Stadium
+2000075,2024,2024-04-10,Chennai Super Kings,Kolkata Knight Riders,Kolkata Knight Riders,bat,Kolkata Knight Riders,normal,Eden Gardens
+2000076,2024,2024-04-11,Chennai Super Kings,Mumbai Indians,Chennai Super Kings,field,Mumbai Indians,normal,MA Chidambaram Stadium
+2000077,2024,2024-04-12,Chennai Super Kings,Mumbai Indians,Mumbai Indians,bat,Mumbai Indians,normal,Wankhede Stadium
+2000078,2024,2024-04-13,Chennai Super Kings,Delhi Capitals,Chennai Super Kings,field,Delhi Capitals,normal,MA Chidambaram Stadium
+2000079,2024,2024-04-14,Chennai Super Kings,Delhi Capitals,Chennai Super Kings,field,Chennai Super Kings,normal,Arun Jaitley Stadium
+2000080,2024,2024-04-15,Chennai Super Kings,Rajasthan Royals,Chennai Super Kings,field,Rajasthan Royals,normal,MA Chidambaram Stadium
+2000081,2024,2024-04-16,Chennai Super Kings,Rajasthan Royals,Chennai Super Kings,field,Rajasthan Royals,normal,Sawai Mansingh Stadium
+2000082,2024,2024-04-17,Chennai Super Kings,Sunrisers Hyderabad,Sunrisers Hyderabad,bat,Chennai Super Kings,normal,MA Chidambaram Stadium
+2000083,2024,2024-04-18,Chennai Super Kings,Sunrisers Hyderabad,Chennai Super Kings,field,Chennai Super Kings,normal,Rajiv Gandhi International Stadium
+2000084,2024,2024-04-19,Chennai Super Kings,Punjab Kings,Punjab Kings,bat,Chennai Super Kings,normal,MA Chidambaram Stadium
+2000085,2024,2024-04-20,Chennai Super Kings,Punjab Kings,Punjab Kings,bat,Chennai Super Kings,normal,Punjab Cricket Association IS Bindra Stadium
+2000086,2024,2024-04-21,Kolkata Knight Riders,Mumbai Indians,Mumbai Indians,bat,Kolkata Knight Riders,normal,Eden Gardens
+2000087,2024,2024-04-22,Kolkata Knight Riders,Mumbai Indians,Mumbai Indians,field,Mumbai Indians,normal,Wankhede Stadium
+2000088,2024,2024-04-23,Kolkata Knight Riders,Delhi Capitals,Delhi Capitals,bat,Kolkata Knight Riders,normal,Eden Gardens
+2000089,2024,2024-04-24,Kolkata Knight Riders,Delhi Capitals,Delhi Capitals,bat,Kolkata Knight Riders,normal,Arun Jaitley Stadium
+2000090,2024,2024-04-25,Kolkata Knight Riders,Rajasthan Royals,Kolkata Knight Riders,bat,Kolkata Knight Riders,normal,Eden Gardens
+2000091,2024,2024-04-26,Kolkata Knight Riders,Rajasthan Royals,Kolkata Knight Riders,bat,Rajasthan Royals,normal,Sawai Mansingh Stadium
+2000092,2024,2024-04-27,Kolkata Knight Riders,Sunrisers Hyderabad,Sunrisers Hyderabad,field,Sunrisers Hyderabad,normal,Eden Gardens
+2000093,2024,2024-04-28,Kolkata Knight Riders,Sunrisers Hyderabad,Sunrisers Hyderabad,bat,Kolkata Knight Riders,normal,Rajiv Gandhi International Stadium
+2000094,2024,2024-04-29,Kolkata Knight Riders,Punjab Kings,Kolkata Knight Riders,bat,Kolkata Knight Riders,normal,Eden Gardens
+2000095,2024,2024-04-30,Kolkata Knight Riders,Punjab Kings,Punjab Kings,bat,Kolkata Knight Riders,normal,Punjab Cricket Association IS Bindra Stadium
+2000096,2024,2024-05-01,Mumbai Indians,Delhi Capitals,Mumbai Indians,field,Mumbai Indians,normal,Wankhede Stadium
+2000097,2024,2024-05-02,Mumbai Indians,Delhi Capitals,Mumbai Indians,bat,Mumbai Indians,normal,Arun Jaitley Stadium
+2000098,2024,2024-05-03,Mumbai Indians,Rajasthan Royals,Mumbai Indians,field,Mumbai Indians,normal,Wankhede Stadium
+2000099,2024,2024-05-04,Mumbai Indians,Rajasthan Royals,Mumbai Indians,field,Rajasthan Royals,normal,Sawai Mansingh Stadium
+2000100,2024,2024-05-05,Mumbai Indians,Sunrisers Hyderabad,Mumbai Indians,bat,Mumbai Indians,normal,Wankhede Stadium
+2000101,2024,2024-05-06,Mumbai Indians,Sunrisers Hyderabad,Mumbai Indians,bat,Mumbai Indians,normal,Rajiv Gandhi International Stadium
+2000102,2024,2024-05-07,Mumbai Indians,Punjab Kings,Punjab Kings,field,Mumbai Indians,normal,Wankhede Stadium
+2000103,2024,2024-05-08,Mumbai Indians,Punjab Kings,Punjab Kings,bat,Punjab Kings,normal,Punjab Cricket Association IS Bindra Stadium
+2000104,2024,2024-05-09,Delhi Capitals,Rajasthan Royals,Delhi Capitals,field,Delhi Capitals,normal,Arun Jaitley Stadium
+2000105,2024,2024-05-10,Delhi Capitals,Rajasthan Royals,Delhi Capitals,field,Rajasthan Royals,normal,Sawai Mansingh Stadium
+2000106,2024,2024-05-11,Delhi Capitals,Sunrisers Hyderabad,Delhi Capitals,bat,Delhi Capitals,normal,Arun Jaitley Stadium
+2000107,2024,2024-05-12,Delhi Capitals,Sunrisers Hyderabad,Sunrisers Hyderabad,field,Sunrisers Hyderabad,normal,Rajiv Gandhi International Stadium
+2000108,2024,2024-05-13,Delhi Capitals,Punjab Kings,Delhi Capitals,field,Delhi Capitals,normal,Arun Jaitley Stadium
+2000109,2024,2024-05-14,Delhi Capitals,Punjab Kings,Punjab Kings,field,Delhi Capitals,normal,Punjab Cricket Association IS Bindra Stadium
+2000110,2024,2024-05-15,Rajasthan Royals,Sunrisers Hyderabad,Rajasthan Royals,bat,Rajasthan Royals,normal,Sawai Mansingh Stadium
+2000111,2024,2024-05-16,Rajasthan Royals,Sunrisers Hyderabad,Rajasthan Royals,bat,Rajasthan Royals,normal,Rajiv Gandhi International Stadium
+2000112,2024,2024-05-17,Rajasthan Royals,Punjab Kings,Rajasthan Royals,bat,Rajasthan Royals,normal,Sawai Mansingh Stadium
+2000113,2024,2024-05-18,Rajasthan Royals,Punjab Kings,Punjab Kings,field,Punjab Kings,normal,Punjab Cricket Association IS Bindra Stadium
+2000114,2024,2024-05-19,Sunrisers Hyderabad,Punjab Kings,Sunrisers Hyderabad,field,Punjab Kings,normal,Rajiv Gandhi International Stadium
+2000115,2024,2024-05-20,Sunrisers Hyderabad,Punjab Kings,Punjab Kings,field,Sunrisers Hyderabad,normal,Punjab Cricket Association IS Bindra Stadium
+2000116,2024,2024-05-21,Kolkata Knight Riders,Punjab Kings,Punjab Kings,field,Kolkata Knight Riders,normal,Eden Gardens
+2000117,2024,2024-05-22,Mumbai Indians,Delhi Capitals,Delhi Capitals,field,Mumbai Indians,normal,Wankhede Stadium
+2000118,2024,2024-05-23,Kolkata Knight Riders,Rajasthan Royals,Rajasthan Royals,bat,Kolkata Knight Riders,normal,Eden Gardens
+2000119,2024,2024-05-24,Kolkata Knight Riders,Delhi Capitals,Delhi Capitals,bat,Kolkata Knight Riders,normal,Eden Gardens
+2000120,2025,2025-03-26,Royal Challengers Bangalore,Chennai Super Kings,Royal Challengers Bangalore,bat,Royal Challengers Bangalore,normal,M.Chinnaswamy Stadium
+2000121,2025,2025-03-27,Royal Challengers Bangalore,Chennai Super Kings,Royal Challengers Bangalore,field,Royal Challengers Bangalore,normal,MA Chidambaram Stadium
+2000122,2025,2025-03-28,Royal Challengers Bangalore,Kolkata Knight Riders,Royal Challengers Bangalore,field,Royal Challengers Bangalore,normal,M.Chinnaswamy Stadium
+2000123,2025,2025-03-29,Royal Challengers Bangalore,Kolkata Knight Riders,Kolkata Knight Riders,field,Kolkata Knight Riders,normal,Eden Gardens
+2000124,2025,2025-03-30,Royal Challengers Bangalore,Mumbai Indians,Royal Challengers Bangalore,field,Royal Challengers Bangalore,normal,M.Chinnaswamy Stadium
+2000125,2025,2025-03-31,Royal Challengers Bangalore,Mumbai Indians,Royal Challengers Bangalore,bat,Royal Challengers Bangalore,normal,Wankhede Stadium
+2000126,2025,2025-04-01,Royal Challengers Bangalore,Delhi Capitals,Royal Challengers Bangalore,bat,Royal Challengers Bangalore,normal,M.Chinnaswamy Stadium
+2000127,2025,2025-04-02,Royal Challengers Bangalore,Delhi Capitals,Delhi Capitals,bat,Delhi Capitals,normal,Arun Jaitley Stadium
+2000128,2025,2025-04-03,Royal Challengers Bangalore,Rajasthan Royals,Rajasthan Royals,field,Royal Challengers Bangalore,normal,M.Chinnaswamy Stadium
+2000129,2025,2025-04-04,Royal Challengers Bangalore,Rajasthan Royals,Royal Challengers Bangalore,field,Royal Challengers Bangalore,normal,Sawai Mansingh Stadium
+2000130,2025,2025-04-05,Royal Challengers Bangalore,Sunrisers Hyderabad,Sunrisers Hyderabad,field,Royal Challengers Bangalore,normal,M.Chinnaswamy Stadium
+2000131,2025,2025-04-06,Royal Challengers Bangalore,Sunrisers Hyderabad,Sunrisers Hyderabad,bat,Sunrisers Hyderabad,normal,Rajiv Gandhi International Stadium
+2000132,2025,2025-04-07,Royal Challengers Bangalore,Punjab Kings,Punjab Kings,field,Royal Challengers Bangalore,normal,M.Chinnaswamy Stadium
+2000133,2025,2025-04-08,Royal Challengers Bangalore,Punjab Kings,Royal Challengers Bangalore,bat,Royal Challengers Bangalore,normal,Punjab Cricket Association IS Bindra Stadium
+2000134,2025,2025-04-09,Chennai Super Kings,Kolkata Knight Riders,Chennai Super Kings,field,Chennai Super Kings,normal,MA Chidambaram Stadium
+2000135,2025,2025-04-10,Chennai Super Kings,Kolkata Knight Riders,Chennai Super Kings,bat,Kolkata Knight Riders,normal,Eden Gardens
+2000136,2025,2025-04-11,Chennai Super Kings,Mumbai Indians,Chennai Super Kings,bat,Chennai Super Kings,normal,MA Chidambaram Stadium
+2000137,2025,2025-04-12,Chennai Super Kings,Mumbai Indians,Mumbai Indians,field,Chennai Super Kings,normal,Wankhede Stadium
+2000138,2025,2025-04-13,Chennai Super Kings,Delhi Capitals,Chennai Super Kings,field,Delhi Capitals,normal,MA Chidambaram Stadium
+2000139,2025,2025-04-14,Chennai Super Kings,Delhi Capitals,Delhi Capitals,field,Delhi Capitals,normal,Arun Jaitley Stadium
+2000140,2025,2025-04-15,Chennai Super Kings,Rajasthan Royals,Chennai Super Kings,field,Rajasthan Royals,normal,MA Chidambaram Stadium
+2000141,2025,2025-04-16,Chennai Super Kings,Rajasthan Royals,Rajasthan Royals,bat,Rajasthan Royals,normal,Sawai Mansingh Stadium
+2000142,2025,2025-04-17,Chennai Super Kings,Sunrisers Hyderabad,Sunrisers Hyderabad,field,Chennai Super Kings,normal,MA Chidambaram Stadium
+2000143,2025,2025-04-18,Chennai Super Kings,Sunrisers Hyderabad,Sunrisers Hyderabad,field,Chennai Super Kings,normal,Rajiv Gandhi International Stadium
+2000144,2025,2025-04-19,Chennai Super Kings,Punjab Kings,Chennai Super Kings,bat,Punjab Kings,normal,MA Chidambaram Stadium
+2000145,2025,2025-04-20,Chennai Super Kings,Punjab Kings,Punjab Kings,field,Punjab Kings,normal,Punjab Cricket Association IS Bindra Stadium
+2000146,2025,2025-04-21,Kolkata Knight Riders,Mumbai Indians,Mumbai Indians,field,Mumbai Indians,normal,Eden Gardens
+2000147,2025,2025-04-22,Kolkata Knight Riders,Mumbai Indians,Mumbai Indians,field,Kolkata Knight Riders,normal,Wankhede Stadium
+2000148,2025,2025-04-23,Kolkata Knight Riders,Delhi Capitals,Kolkata Knight Riders,field,Kolkata Knight Riders,normal,Eden Gardens
+2000149,2025,2025-04-24,Kolkata Knight Riders,Delhi Capitals,Kolkata Knight Riders,field,Delhi Capitals,normal,Arun Jaitley Stadium
+2000150,2025,2025-04-25,Kolkata Knight Riders,Rajasthan Royals,Kolkata Knight Riders,bat,Kolkata Knight Riders,normal,Eden Gardens
+2000151,2025,2025-04-26,Kolkata Knight Riders,Rajasthan Royals,Rajasthan Royals,bat,Kolkata Knight Riders,normal,Sawai Mansingh Stadium
+2000152,2025,2025-04-27,Kolkata Knight Riders,Sunrisers Hyderabad,Kolkata Knight Riders,field,Kolkata Knight Riders,normal,Eden Gardens
+2000153,2025,2025-04-28,Kolkata Knight Riders,Sunrisers Hyderabad,Kolkata Knight Riders,bat,Kolkata Knight Riders,normal,Rajiv Gandhi International Stadium
+2000154,2025,2025-04-29,Kolkata Knight Riders,Punjab Kings,Kolkata Knight Riders,bat,Kolkata Knight Riders,normal,Eden Gardens
+2000155,2025,2025-04-30,Kolkata Knight Riders,Punjab Kings,Punjab Kings,field,Kolkata Knight Riders,normal,Punjab Cricket Association IS Bindra Stadium
+2000156,2025,2025-05-01,Mumbai Indians,Delhi Capitals,Mumbai Indians,bat,Mumbai Indians,normal,Wankhede Stadium
+2000157,2025,2025-05-02,Mumbai Indians,Delhi Capitals,Mumbai Indians,field,Mumbai Indians,normal,Arun Jaitley Stadium
+2000158,2025,2025-05-03,Mumbai Indians,Rajasthan Royals,Mumbai Indians,bat,Rajasthan Royals,normal,Wankhede Stadium
+2000159,2025,2025-05-04,Mumbai Indians,Rajasthan Royals,Mumbai Indians,bat,Mumbai Indians,normal,Sawai Mansingh Stadium
+2000160,2025,2025-05-05,Mumbai Indians,Sunrisers Hyderabad,Sunrisers Hyderabad,field,Mumbai Indians,normal,Wankhede Stadium
+2000161,2025,2025-05-06,Mumbai Indians,Sunrisers Hyderabad,Sunrisers Hyderabad,field,Mumbai Indians,normal,Rajiv Gandhi International Stadium
+2000162,2025,2025-05-07,Mumbai Indians,Punjab Kings,Mumbai Indians,field,Punjab Kings,normal,Wankhede Stadium
+2000163,2025,2025-05-08,Mumbai Indians,Punjab Kings,Punjab Kings,field,Punjab Kings,normal,Punjab Cricket Association IS Bindra Stadium
+2000164,2025,2025-05-09,Delhi Capitals,Rajasthan Royals,Delhi Capitals,field,Delhi Capitals,normal,Arun Jaitley Stadium
+2000165,2025,2025-05-10,Delhi Capitals,Rajasthan Royals,Delhi Capitals,field,Delhi Capitals,normal,Sawai Mansingh Stadium
+2000166,2025,2025-05-11,Delhi Capitals,Sunrisers Hyderabad,Sunrisers Hyderabad,field,Sunrisers Hyderabad,normal,Arun Jaitley Stadium
+2000167,2025,2025-05-12,Delhi Capitals,Sunrisers Hyderabad,Sunrisers Hyderabad,field,Delhi Capitals,normal,Rajiv Gandhi International Stadium
+2000168,2025,2025-05-13,Delhi Capitals,Punjab Kings,Punjab Kings,bat,Delhi Capitals,normal,Arun Jaitley Stadium
+2000169,2025,2025-05-14,Delhi Capitals,Punjab Kings,Delhi Capitals,bat,Punjab Kings,normal,Punjab Cricket Association IS Bindra Stadium
+2000170,2025,2025-05-15,Rajasthan Royals,Sunrisers Hyderabad,Rajasthan Royals,bat,Sunrisers Hyderabad,normal,Sawai Mansingh Stadium
+2000171,2025,2025-05-16,Rajasthan Royals,Sunrisers Hyderabad,Rajasthan Royals,bat,Rajasthan Royals,normal,Rajiv Gandhi International Stadium
+2000172,2025,2025-05-17,Rajasthan Royals,Punjab Kings,Rajasthan Royals,field,Punjab Kings,normal,Sawai Mansingh Stadium
+2000173,2025,2025-05-18,Rajasthan Royals,Punjab Kings,Punjab Kings,field,Punjab Kings,normal,Punjab Cricket Association IS Bindra Stadium
+2000174,2025,2025-05-19,Sunrisers Hyderabad,Punjab Kings,Punjab Kings,field,Sunrisers Hyderabad,normal,Rajiv Gandhi International Stadium
+2000175,2025,2025-05-20,Sunrisers Hyderabad,Punjab Kings,Sunrisers Hyderabad,bat,Punjab Kings,normal,Punjab Cricket Association IS Bindra Stadium
+2000176,2025,2025-05-21,Royal Challengers Bangalore,Mumbai Indians,Mumbai Indians,bat,Royal Challengers Bangalore,normal,M.Chinnaswamy Stadium
+2000177,2025,2025-05-22,Kolkata Knight Riders,Mumbai Indians,Mumbai Indians,bat,Mumbai Indians,normal,Eden Gardens
+2000178,2025,2025-05-23,Royal Challengers Bangalore,Rajasthan Royals,Royal Challengers Bangalore,bat,Royal Challengers Bangalore,normal,M.Chinnaswamy Stadium
+2000179,2025,2025-05-24,Royal Challengers Bangalore,Mumbai Indians,Royal Challengers Bangalore,field,Royal Challengers Bangalore,normal,M.Chinnaswamy Stadium
