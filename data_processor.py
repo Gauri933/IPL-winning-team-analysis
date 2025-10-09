@@ -156,37 +156,49 @@ class IPLDataProcessor:
         
         return results
     
-    def get_top_performers(self, team_name: str, seasons: List[int], top_n: int = 5) -> Dict:
-        """Get top performing batsmen and bowlers for a team."""
-        results = {}
+    def get_head_to_head(self, team1: str, team2: str, seasons: List[int]) -> Dict:
+        """Get head-to-head comparison between two teams."""
+        results = {
+            'team1': team1,
+            'team2': team2,
+            'overall': {
+                'team1_wins': 0,
+                'team2_wins': 0,
+                'total_matches': 0
+            },
+            'by_season': {}
+        }
         
         for season in seasons:
-            season_stats = self.player_stats_df[
-                (self.player_stats_df['season'] == season) & 
-                (self.player_stats_df['team'] == team_name)
-            ].copy()
+            # Get matches where both teams played against each other
+            season_matches = self.matches_df[
+                (self.matches_df['season'] == season) &
+                (((self.matches_df['team1'] == team1) & (self.matches_df['team2'] == team2)) |
+                 ((self.matches_df['team1'] == team2) & (self.matches_df['team2'] == team1)))
+            ]
             
-            if len(season_stats) == 0:
-                results[season] = {
-                    'top_batsmen': [],
-                    'top_bowlers': []
+            if len(season_matches) == 0:
+                results['by_season'][season] = {
+                    'team1_wins': 0,
+                    'team2_wins': 0,
+                    'total_matches': 0
                 }
                 continue
             
-            # Top batsmen by runs
-            top_batsmen = season_stats.nlargest(top_n, 'batting_runs')[
-                ['player', 'batting_runs', 'batting_balls', 'strike_rate']
-            ].to_dict('records')
+            team1_wins = len(season_matches[season_matches['winner'] == team1])
+            team2_wins = len(season_matches[season_matches['winner'] == team2])
+            total_matches = len(season_matches)
             
-            # Top bowlers by wickets
-            top_bowlers = season_stats[season_stats['bowling_wickets'] > 0].nlargest(
-                top_n, 'bowling_wickets'
-            )[['player', 'bowling_wickets', 'bowling_runs', 'economy']].to_dict('records')
-            
-            results[season] = {
-                'top_batsmen': top_batsmen,
-                'top_bowlers': top_bowlers
+            results['by_season'][season] = {
+                'team1_wins': team1_wins,
+                'team2_wins': team2_wins,
+                'total_matches': total_matches
             }
+            
+            # Add to overall totals
+            results['overall']['team1_wins'] += team1_wins
+            results['overall']['team2_wins'] += team2_wins
+            results['overall']['total_matches'] += total_matches
         
         return results
     

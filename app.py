@@ -72,11 +72,18 @@ def bowling_economy_api():
         data[short_name] = processor.get_bowling_economy(full_name, SEASONS)
     return jsonify(data)
 
-@app.route('/api/top_performers')
-def top_performers_api():
-    data = {}
-    for short_name, full_name in TEAMS.items():
-        data[short_name] = processor.get_top_performers(full_name, SEASONS, top_n=5)
+@app.route('/api/head_to_head/<team1>/<team2>')
+def head_to_head_api(team1, team2):
+    full_name1 = TEAMS.get(team1.upper())
+    full_name2 = TEAMS.get(team2.upper())
+    
+    if not full_name1 or not full_name2:
+        return jsonify({'error': 'Invalid team'}), 400
+    
+    if full_name1 == full_name2:
+        return jsonify({'error': 'Please select different teams'}), 400
+    
+    data = processor.get_head_to_head(full_name1, full_name2, SEASONS)
     return jsonify(data)
 
 @app.route('/api/chart/winning_percentage')
