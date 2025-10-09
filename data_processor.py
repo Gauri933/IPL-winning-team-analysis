@@ -161,7 +161,10 @@ class IPLDataProcessor:
         results = {}
         
         for season in seasons:
-            season_stats = self.player_stats_df[self.player_stats_df['season'] == season].copy()
+            season_stats = self.player_stats_df[
+                (self.player_stats_df['season'] == season) & 
+                (self.player_stats_df['team'] == team_name)
+            ].copy()
             
             if len(season_stats) == 0:
                 results[season] = {
@@ -192,7 +195,10 @@ class IPLDataProcessor:
         results = {}
         
         for season in seasons:
-            season_stats = self.player_stats_df[self.player_stats_df['season'] == season].copy()
+            season_stats = self.player_stats_df[
+                (self.player_stats_df['season'] == season) & 
+                (self.player_stats_df['team'] == team_name)
+            ].copy()
             
             if len(season_stats) == 0:
                 results[season] = {
@@ -222,7 +228,10 @@ class IPLDataProcessor:
         results = {}
         
         for season in seasons:
-            season_stats = self.player_stats_df[self.player_stats_df['season'] == season].copy()
+            season_stats = self.player_stats_df[
+                (self.player_stats_df['season'] == season) & 
+                (self.player_stats_df['team'] == team_name)
+            ].copy()
             
             if len(season_stats) == 0:
                 results[season] = {

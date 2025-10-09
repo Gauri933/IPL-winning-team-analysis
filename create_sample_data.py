@@ -176,6 +176,7 @@ def create_ipl_sample_data():
                 
                 player_stats.append({
                     'player': player,
+                    'team': team,
                     'season': season,
                     'batting_runs': batting_runs,
                     'batting_balls': batting_balls,
