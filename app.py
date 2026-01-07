@@ -1,14 +1,16 @@
-from flask import Flask, render_template, jsonify
+from flask import Flask, render_template, jsonify, request
 import plotly.graph_objects as go
 import plotly.express as px
 from plotly.utils import PlotlyJSONEncoder
 import json
 from data_processor import IPLDataProcessor
+from win_predictor import IPLWinPredictor
 
 app = Flask(__name__)
 app.json_encoder = PlotlyJSONEncoder
 
 processor = IPLDataProcessor('data/ipl_matches.csv', 'data/ipl_player_stats.csv')
+predictor = IPLWinPredictor('data/ipl_matches.csv')
 
 TEAMS = {
     'RCB': 'Royal Challengers Bangalore',
@@ -89,32 +91,42 @@ def head_to_head_api(team1, team2):
 @app.route('/api/chart/winning_percentage')
 def chart_winning_percentage():
     fig = go.Figure()
-    
     for short_name, full_name in TEAMS.items():
         win_data = processor.calculate_winning_percentage(full_name, SEASONS)
         win_percentages = [win_data[season]['win_percentage'] for season in SEASONS]
-        
+        wins = [win_data[season]['wins'] for season in SEASONS]
+        losses = [win_data[season]['losses'] for season in SEASONS]
+        str_seasons = [str(s) for s in SEASONS]
+
         fig.add_trace(go.Scatter(
             name=short_name,
-            x=SEASONS,
+            x=str_seasons,
             y=win_percentages,
             mode='lines+markers',
             line=dict(color=TEAM_COLORS[full_name], width=3),
             marker=dict(size=12),
             text=[f"{wp:.1f}%" for wp in win_percentages],
-            textposition='top center'
+            textposition='top center',
+            hovertemplate=(
+                'Season: %{x}<br>'
+                f'Team: {short_name}<br>'
+                'Win %: %{y:.1f}%<br>'
+                'Wins: %{customdata[0]}<br>'
+                'Losses: %{customdata[1]}'
+            ),
+            customdata=[[w, l] for w, l in zip(wins, losses)]
         ))
-    
     fig.update_layout(
         title='Winning Percentage Comparison (2023-2025)',
         xaxis_title='Season',
         yaxis_title='Win Percentage (%)',
         template='plotly_white',
         height=500,
-        hovermode='x unified'
+        hovermode='x unified',
+        xaxis=dict(type='category'),
+        yaxis=dict(range=[0, 100])
     )
-    
-    return json.dumps(fig, cls=PlotlyJSONEncoder)
+    return jsonify(fig.to_dict())
 
 @app.route('/api/chart/toss_impact/<team>/<int:season>')
 def chart_toss_impact(team, season):
@@ -148,8 +160,8 @@ def chart_toss_impact(team, season):
         template='plotly_white',
         height=400
     )
-    
-    return json.dumps(fig, cls=PlotlyJSONEncoder)
+
+    return jsonify(fig.to_dict())
 
 @app.route('/api/chart/home_away/<team>')
 def chart_home_away(team):
@@ -194,8 +206,8 @@ def chart_home_away(team):
         height=400,
         hovermode='x unified'
     )
-    
-    return json.dumps(fig, cls=PlotlyJSONEncoder)
+
+    return jsonify(fig.to_dict())
 
 @app.route('/api/chart/batting_economy')
 def chart_batting_economy():
@@ -224,8 +236,8 @@ def chart_batting_economy():
         template='plotly_white',
         height=500
     )
-    
-    return json.dumps(fig, cls=PlotlyJSONEncoder)
+
+    return jsonify(fig.to_dict())
 
 @app.route('/api/chart/bowling_economy')
 def chart_bowling_economy_data():
@@ -254,8 +266,21 @@ def chart_bowling_economy_data():
         template='plotly_white',
         height=500
     )
-    
-    return json.dumps(fig, cls=PlotlyJSONEncoder)
+
+    return jsonify(fig.to_dict())
+
+@app.route('/api/predict_win', methods=['POST'])
+def predict_win_api():
+    data = request.json
+    required = ['team1', 'team2', 'venue', 'toss_winner', 'toss_decision']
+    if not all(k in data for k in required):
+        return jsonify({'error': 'Missing parameters'}), 400
+    try:
+        win_prob = predictor.predict(
+            data['team1'], data['team2'], data['venue'], data['toss_winner'], data['toss_decision'])
+        return jsonify({'team1': data['team1'], 'team2': data['team2'], 'win_probability': win_prob})
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)

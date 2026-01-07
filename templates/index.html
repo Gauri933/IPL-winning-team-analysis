@@ -20,6 +20,51 @@
     <div class="container-fluid mt-4">
         <div class="row mb-4">
             <div class="col-12">
+                <div class="card shadow-lg" style="border-left: 6px solid #007bff;">
+                    <div class="card-header bg-primary text-white d-flex align-items-center justify-content-between">
+                        <h4 class="mb-0"><span class="trophy-icon">🤖</span> IPL Match Win Probability Predictor</h4>
+                    </div>
+                    <div class="card-body">
+                        <form id="predictorForm" class="row gy-2 gx-4 align-items-end" autocomplete="off">
+                            <div class="col-12 col-sm-6 col-md-2">
+                                <label for="team1Input" class="form-label">Team 1</label>
+                                <select id="team1Input" class="form-select" required>
+                                </select>
+                            </div>
+                            <div class="col-12 col-sm-6 col-md-2">
+                                <label for="team2Input" class="form-label">Team 2</label>
+                                <select id="team2Input" class="form-select" required>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <label for="venueInput" class="form-label">Venue</label>
+                                <select id="venueInput" class="form-select" required>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-2">
+                                <label for="tossWinnerInput" class="form-label">Toss Winner</label>
+                                <select id="tossWinnerInput" class="form-select" required>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-2">
+                                <label for="tossDecisionInput" class="form-label">Toss Decision</label>
+                                <select id="tossDecisionInput" class="form-select">
+                                    <option value="bat">Bat</option>
+                                    <option value="field">Field</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-1 d-grid">
+                                <button type="submit" class="btn btn-success">Predict</button>
+                            </div>
+                        </form>
+                        <div id="predictionResult" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-12">
                 <div class="alert alert-info">
                     <h5>Championship Winners</h5>
                     <div class="row">
@@ -47,7 +92,7 @@
                         <h4>Winning Percentage Comparison (Line Chart)</h4>
                     </div>
                     <div class="card-body">
-                        <div id="winPercentageChart"></div>
+                        <div id="winPercentageChart" class="plotly-chart" role="img" aria-label="Winning Percentage Comparison line chart"></div>
                     </div>
                 </div>
             </div>
@@ -114,7 +159,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div id="tossChart"></div>
+                        <div id="tossChart" class="plotly-chart" role="img" aria-label="Toss impact pie chart"></div>
                     </div>
                 </div>
             </div>
@@ -139,9 +184,9 @@
                             </li>
                         </ul>
                         <div class="tab-content" id="homeAwayTabContent">
-                            <div class="tab-pane fade show active" id="rcb-home"><div id="homeAwayChartRCB"></div></div>
-                            <div class="tab-pane fade" id="csk-home"><div id="homeAwayChartCSK"></div></div>
-                            <div class="tab-pane fade" id="kkr-home"><div id="homeAwayChartKKR"></div></div>
+                            <div class="tab-pane fade show active" id="rcb-home"><div id="homeAwayChartRCB" class="plotly-chart"></div></div>
+                            <div class="tab-pane fade" id="csk-home"><div id="homeAwayChartCSK" class="plotly-chart"></div></div>
+                            <div class="tab-pane fade" id="kkr-home"><div id="homeAwayChartKKR" class="plotly-chart"></div></div>
                         </div>
                     </div>
                 </div>
@@ -152,7 +197,7 @@
                         <h5>Average Strike Rate (Bar Chart)</h5>
                     </div>
                     <div class="card-body">
-                        <div id="battingChart"></div>
+                        <div id="battingChart" class="plotly-chart"></div>
                     </div>
                 </div>
             </div>
@@ -165,7 +210,7 @@
                         <h5>Average Bowling Economy (Bar Chart)</h5>
                     </div>
                     <div class="card-body">
-                        <div id="bowlingChart"></div>
+                        <div id="bowlingChart" class="plotly-chart"></div>
                     </div>
                 </div>
             </div>
@@ -344,6 +389,82 @@
         }
 
         loadCharts();
+
+        // ---------- WIN PREDICTION UI SETUP -------------
+        const teamsObj = {
+            'RCB': 'Royal Challengers Bangalore',
+            'CSK': 'Chennai Super Kings',
+            'KKR': 'Kolkata Knight Riders'
+        };
+        const venuesSet = new Set([
+            'M.Chinnaswamy Stadium',
+            'MA Chidambaram Stadium',
+            'Eden Gardens',
+            'Wankhede Stadium',
+            'Arun Jaitley Stadium',
+            'Sawai Mansingh Stadium',
+            'Rajiv Gandhi International Stadium',
+            'Punjab Cricket Association IS Bindra Stadium'
+        ]);
+        function fillPredictorInputs() {
+            // Teams
+            const team1 = document.getElementById('team1Input');
+            const team2 = document.getElementById('team2Input');
+            const tossWinner = document.getElementById('tossWinnerInput');
+            [team1, team2, tossWinner].forEach(sel => {
+                sel.innerHTML = '';
+                for (const [code, name] of Object.entries(teamsObj)) {
+                    sel.innerHTML += `<option value="${name}">${name}</option>`;
+                }
+            });
+            // Venues
+            const venueInp = document.getElementById('venueInput');
+            venueInp.innerHTML = '';
+            for (const v of venuesSet) {
+                venueInp.innerHTML += `<option value="${v}">${v}</option>`;
+            }
+        }
+        // Prevent choosing same team for both dropdowns
+        function updateTeam2Options() {
+            const t1 = document.getElementById('team1Input').value;
+            const team2 = document.getElementById('team2Input');
+            team2.querySelectorAll('option').forEach(opt => {
+                opt.disabled = (opt.value === t1);
+            });
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            fillPredictorInputs();
+            updateTeam2Options();
+            document.getElementById('team1Input').addEventListener('change', updateTeam2Options);
+        });
+        // Predict request/logic
+        document.getElementById('predictorForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const team1 = document.getElementById('team1Input').value;
+            const team2 = document.getElementById('team2Input').value;
+            const venue = document.getElementById('venueInput').value;
+            const tossWinner = document.getElementById('tossWinnerInput').value;
+            const tossDecision = document.getElementById('tossDecisionInput').value.toLowerCase();
+            if (team1 === team2) {
+                document.getElementById('predictionResult').innerHTML =
+                    '<div class="alert alert-warning">Please select two different teams for prediction.</div>';
+                return;
+            }
+            document.getElementById('predictionResult').innerHTML =
+                '<span class="spinner-border text-primary spinner-border-sm"></span> Calculating, please wait...';
+            const response = await fetch('/api/predict_win', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ team1, team2, venue, toss_winner: tossWinner, toss_decision: tossDecision })
+            });
+            const data = await response.json();
+            if (data.error) {
+                document.getElementById('predictionResult').innerHTML = `<div class="alert alert-danger">${data.error}</div>`;
+            } else {
+                const winProb = (data.win_probability * 100).toFixed(1);
+                document.getElementById('predictionResult').innerHTML = `<div class="alert alert-info"><strong>${team1}</strong> has <span class="badge bg-success fs-5">${winProb}%</span> chance of winning against <strong>${team2}</strong> at <span class="text-primary">${venue}</span>.</div>`;
+            }
+        });
     </script>
 </body>
 </html>
